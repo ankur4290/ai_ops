@@ -61,7 +61,11 @@ A sample file is provided as `.env.example`.
 Start the server:
 
 ```bash
-uvicorn main:app
+# Standard command (if uvicorn is in PATH)
+uvicorn main:app --reload
+
+# Windows alternative (if uvicorn not found)
+python -m uvicorn main:app --reload
 ```
 
 The API will be available at:

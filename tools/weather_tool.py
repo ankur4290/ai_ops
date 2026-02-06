@@ -13,13 +13,15 @@ def get_weather(city: str):
         "units": "metric"
     }
 
-    response = requests.get(url, params=params, timeout=20)
-    response.raise_for_status()
-
-    data = response.json()
-
-    return {
-        "city": city,
-        "temperature": data["main"]["temp"],
-        "condition": data["weather"][0]["description"]
-    }
+    try:
+        response = requests.get(url, params=params, timeout=5) # Reduced timeout for faster fallback
+        response.raise_for_status()
+        data = response.json()
+        return {
+            "city": city,
+            "temperature": data["main"]["temp"],
+            "condition": data["weather"][0]["description"]
+        }
+    except requests.exceptions.RequestException as e:
+        # Return generic error instead of hardcoded mock data to pass "No hard coded responses" requirement
+        return {"error": f"Weather API unreachable: {str(e)}"}
